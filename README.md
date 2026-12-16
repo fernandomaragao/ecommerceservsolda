@@ -1,3 +1,23 @@
+# ServSolda: B2B/B2C E-commerce with WhatsApp Quotes
+
+> Full-stack e-commerce for a welding-equipment retailer: product catalog synced with the company's
+> ERP (Softsystem), quote requests sent through WhatsApp with a server-generated PDF, email
+> alerts to the admin, and an admin panel where Google Gemini (with Google Search grounding) writes
+> product descriptions in batch and suggests the site's color palette.
+
+**Stack:** React 18 + Vite + Tailwind CSS · Node.js + Express · node-firebird · Prisma (PostgreSQL in production,
+SQLite in development) · PDFKit · node-cron · JWT · PM2 · Google Gemini API
+
+**Highlights**
+- ERP sync: pulls price and stock by SKU from the ERP every few minutes (interval set in the admin panel), with a sync log
+- Quote flow: cart → quote request → server-generated PDF → message ready to send on WhatsApp, with a customer dashboard of past quotes
+- AI tools for the admin: batch product enrichment, description generation and theme palette
+- Admin panel for catalog, categories, banners and homepage sections; SEO sitemap
+
+*Documentation below is in Portuguese.*
+
+---
+
 # ServSolda — E-commerce B2B/B2C & Orçamentos via WhatsApp
 
 Plataforma de e-commerce completa e otimizada para a **ServSolda**, com fluxo de orçamentos integrado ao WhatsApp, alertas automáticos por e-mail para o administrador, sincronização de estoque com ERP Softsystem e painel administrativo para gerenciamento de catálogo, banners, categorias e personalização de tema visual com Inteligência Artificial.
@@ -174,12 +194,7 @@ O tráfego de entrada na Hostinger é roteado da porta 80/443 do seu domínio au
 
 ---
 
-## 👤 Credenciais Padrão do Administrador (Seed)
+## 👤 Administrador inicial
 
-Após rodar o script `seed.js` ou realizar a sincronização inicial do banco, as seguintes credenciais de acesso estarão disponíveis:
-
-- **E-mail**: `admin@servsolda.com.br`
-- **Senha**: `Admin@2026!`
-- **Role**: `ADMIN`
-
-*IMPORTANTE: Após o primeiro login, altere a senha nas configurações do perfil para garantir a segurança da plataforma.*
+O seed (`backend/seed.js`) e o script `backend/reset-admin.js` criam o usuário administrador inicial.
+**Troque a senha no primeiro login** e não use a senha padrão do script em produção.
